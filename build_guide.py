@@ -1,0 +1,457 @@
+#!/usr/bin/env python3
+"""Build The Five-Star Feeling guide site in the brand-guide HTML framework:
+pure static HTML, index + numbered section pages, content/*.md mirrors,
+assets/css + assets/js + assets/img, search, .nojekyll, _config/_search json."""
+import json, os, re, html
+
+ROOT = os.path.join(os.path.dirname(__file__), 'site')
+os.makedirs(f'{ROOT}/content', exist_ok=True)
+
+PAGES = [
+ # num, file, title, kicker, accent, hero image or None, keywords
+ ("00","index.html","Overview & Contents","THE FIVE-STAR FEELING","#c9a227","assets/img/euphoria.jpg","overview contents start thesis cases"),
+ ("01","01-what-five-stars-means.html","What Five Stars Actually Means","PART I · THE DEFINITION","#c9a227",None,"definition ladder memory peak end transformation"),
+ ("02","02-eight-principles.html","The Eight Principles","PART I · THE FRAMEWORK","#c9a227",None,"principles feeling threshold identity friction coherence recognition peak afterlife"),
+ ("03","03-serenity.html","Serenity — AMAN, Changi, Aesop","PART II · ARCHETYPES","#7d9b76","assets/img/serenity.jpg","aman changi aesop calm subtraction space"),
+ ("04","04-desire.html","Desire — Hermès","PART II · ARCHETYPES","#e07b2a","assets/img/desire.jpg","hermes birkin kelly scarcity craft chosen"),
+ ("05","05-participation.html","Participation — Wonderfruit & the Tribes","PART II · ARCHETYPES","#4e8d5a","assets/img/participation.jpg","wonderfruit parkrun dreamforce crossfit trader joes belonging co-creation"),
+ ("06","06-euphoria.html","Euphoria — Tomorrowland & Designed Joy","PART II · ARCHETYPES","#8e5bb5","assets/img/euphoria.jpg","tomorrowland bananas donki teamlab festival joy"),
+ ("07","07-care.html","Care — When People Are Vulnerable","PART II · ARCHETYPES","#2e7d8f",None,"mayo haidilao chewy patagonia chick-fil-a gov.uk 7-eleven usaa care"),
+ ("08","08-mastery-play.html","Mastery & Play — LEGO, Apple, Duolingo","PART II · ARCHETYPES","#d64541",None,"lego apple duolingo learning play mastery"),
+ ("09","09-festival-question.html","Are Festivals Harder?","PART III · THE FESTIVAL QUESTION","#8e5bb5","assets/img/participation.jpg","festival emergence control raw genuine kids connection"),
+ ("10","10-failure-and-decay.html","Failure & Decay — Fyre, Disney, USAA","PART III · BOUNDARY CONDITIONS","#b23a2e",None,"fyre disney usaa failure decay shadow gatekeeping manipulation"),
+ ("11","11-scorecard.html","The Five-Star Scorecard","PART IV · MEASURE IT","#c9a227",None,"scorecard audit measure 100 points calculator"),
+ ("12","12-thirty-day-playbook.html","The 30-Day Playbook","PART IV · DO IT","#2e7d4f",None,"playbook 30 day checklist worksheet redesign follow"),
+ ("13","13-evidence-and-sources.html","Evidence, Sources & Honest Gaps","APPENDIX","#5b6577",None,"evidence sources dossiers confidence verify gaps method"),
+]
+
+def shell(page, body):
+    num, file, title, kicker, accent, hero, kw = page
+    idx = PAGES.index(page)
+    nav = "\n".join(
+        f'<a href="{p[1]}" class="{"on" if p[1]==file else ""}"><span class="n">{p[0]}</span>{p[2]}</a>'
+        for p in PAGES)
+    hero_html = ""
+    if hero:
+        hero_html = f'''<div class="hero"><img src="{hero}" alt="">
+<div class="cap"><div class="kicker">{kicker}</div><h1>{title}</h1>
+<p>{HERO_SUB.get(file,"")}</p></div></div>'''
+    else:
+        hero_html = f'''<div class="hero" style="padding:52px 44px 40px"><div class="kicker">{kicker}</div>
+<h1 style="font-family:var(--serif);font-weight:500;font-size:clamp(32px,4.6vw,54px);margin:10px 0">{title}</h1>
+<p style="max-width:720px;color:#f2ecdc;font-size:18px;margin:0">{HERO_SUB.get(file,"")}</p></div>'''
+    prev = PAGES[idx-1] if idx > 0 else None
+    nxt = PAGES[idx+1] if idx < len(PAGES)-1 else None
+    pn = '<div class="prevnext">'
+    pn += f'<a href="{prev[1]}"><small>← PREVIOUS · {prev[0]}</small>{prev[2]}</a>' if prev else '<span></span>'
+    pn += f'<a href="{nxt[1]}" style="text-align:right"><small>NEXT · {nxt[0]} →</small>{nxt[2]}</a>' if nxt else ''
+    pn += '</div>'
+    pages_json = json.dumps([{"num":p[0],"file":p[1],"title":p[2],"keywords":p[6]} for p in PAGES])
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} — The Five-Star Feeling</title>
+<meta name="description" content="The Five-Star Feeling: what AMAN, Hermès, Wonderfruit and Tomorrowland teach every brand about unforgettable experience. {title}.">
+<link rel="stylesheet" href="assets/css/guide.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l4.2 8.6L29 12l-6.4 6.2L24 27l-8-4.2L8 27l1.4-8.8L3 12l8.8-1.4z' fill='%23c9a227'/%3E%3C/svg%3E">
+<style>:root{{--accent:{accent}}}</style></head>
+<body>
+<header class="masthead"><button class="burger" id="burger" aria-label="Open navigation">☰</button>
+<a class="brand" href="index.html">The <b>Five-Star</b> Feeling<small>EXPERIENCE GUIDE · V1.0 · DEC 2026</small></a>
+<nav><a href="11-scorecard.html">Scorecard</a><a href="12-thirty-day-playbook.html">30-Day Playbook</a><a href="13-evidence-and-sources.html">Evidence</a></nav>
+<button class="searchbtn" id="searchbtn">Search… <kbd>CTRL K</kbd></button></header>
+<div class="layout">
+<aside class="side" id="side"><h3>CONTENTS</h3>{nav}
+<h3>THE STUDY</h3><p style="font-size:13px;color:var(--mut);padding:0 10px">Built from 26 sourced dossiers (45,827 words); key gaps labelled in §13.</p></aside>
+<main>{hero_html}<article>{body}{pn}
+<footer>The Five-Star Feeling — built from 26 sourced case dossiers (12 Dec 2026). Scores are analyst judgements from dossier evidence, not measurements. Brand names belong to their owners; this guide is independent analysis, not endorsement. Images are illustrative, generated for this guide — not photographs of the brands discussed.</footer>
+</article></main></div>
+<div class="searchbox" id="searchbox"><div class="box"><input id="searchinput" placeholder="Search the guide…"><div id="searchresults"></div></div></div>
+<script type="application/json" id="pages-data">{pages_json}</script>
+<script src="assets/js/guide.js"></script>
+</body></html>'''
+
+HERO_SUB = {
+ "index.html":"What AMAN, Hermès, Wonderfruit and Tomorrowland teach every brand about unforgettable experience — tested against 26 cases, from a free Saturday run to a government website.",
+ "01-what-five-stars-means.html":"Five stars is not luxury, price, or polished service. It is a designed emotional transformation that people remember and retell.",
+ "02-eight-principles.html":"One feeling, a threshold, an identity, designed friction, sensory coherence, recognition, a peak and ending, and an afterlife. Every case in the study, scored against all eight.",
+ "03-serenity.html":"Subtraction as luxury: remove stimulation, remove self-consciousness, remove every reason to think about the machinery.",
+ "04-desire.html":"Craft, scarcity and ritual — and the shadow side: friction only creates meaning when it is legible as fair, including to those who fail.",
+ "05-participation.html":"The customer is not the audience. The customer is a co-author — of the feast, the run, the tribe.",
+ "06-euphoria.html":"Myth, world-building and collective release at 400,000-person scale — and the same mechanics in a baseball stadium and a discount store.",
+ "07-care.html":"The hardest test: people who are ill, grieving, hungry, queueing, or filing a tax return. Care is where five stars is earned or exposed.",
+ "08-mastery-play.html":"Progress you can see, failure that doesn't humiliate, and a peak the customer authors themselves.",
+ "09-festival-question.html":"Logan's question: is a festival harder to make five-star because the value is people connecting like kids? Short answer: harder to control, not harder to make great.",
+ "10-failure-and-decay.html":"A foolproof guide must explain failure: the promise without operations, magic killed by complexity, and excellence that quietly drains away.",
+ "11-scorecard.html":"Score your own experience against the eight principles. Be honest — the positive cases average 82.4, and none scores 100.",
+ "12-thirty-day-playbook.html":"Four weeks, one fix at a time: map it, fix the threshold and ending, design one peak, name the tribe. Checkboxes save in your browser.",
+ "13-evidence-and-sources.html":"How this guide was researched, what is verified, what is organiser-reported, and what we refuse to assert.",
+}
+
+CONTENT = {}
+
+CONTENT["index.html"] = """
+<p class="stars">★ ★ ★ ★ ★</p>
+<p class="lede">Ask what a five-star experience is and most people picture luxury: a resort, a handbag, a festival main stage. This guide started with exactly those examples — <b>AMAN, buying a bag at Hermès, Wonderfruit, Tomorrowland</b> — then tried to break its own theory against 22 more cases: a hospital, a free weekly run, a pet-food company, an airport, a government website, a convenience store, and two famous failures.</p>
+<p>The theory survived, but it changed. Five stars turned out to have almost nothing to do with price. The highest-scoring case is Tomorrowland (95) — but second is <b>parkrun</b> (93), free and volunteer-led every Saturday, ahead of Hermès (90) and AMAN (86). A government website scores 75. A discount store full of deliberate chaos scores 68 and still teaches something the resort cannot.</p>
+<div class="callout truth"><div class="t">The thesis</div>
+<p style="font-size:19px;margin:6px 0"><b>A five-star experience is a designed emotional transformation that people remember and retell — delivered by operations reliable enough that the feeling survives contact with reality.</b></p>
+<p>Both halves matter. Feeling without operations is Fyre Festival. Operations without feeling is a competent three stars nobody talks about.</p></div>
+<h2>How to use this guide</h2>
+<div class="grid">
+<div class="card"><h3>1 · Understand (§01–02)</h3><p>The definition, the star ladder, and the eight principles every case was scored against.</p></div>
+<div class="card"><h3>2 · Steal (§03–08)</h3><p>Six archetypes — Serenity, Desire, Participation, Euphoria, Care, Mastery &amp; Play. Find yours, then steal from the others.</p></div>
+<div class="card"><h3>3 · Stress-test (§09–10)</h3><p>The festival question, plus failure and decay: where the framework breaks and how it was revised.</p></div>
+<div class="card"><h3>4 · Apply (§11–12)</h3><p>Score your own experience honestly, then run the 30-day playbook. §13 shows the evidence and the gaps.</p></div>
+</div>
+<h2>The study at a glance</h2>
+<table><tr><th>Hero cases</th><th>Archetype co-leads</th><th>Mini-cases</th><th>Negative cases</th></tr>
+<tr><td>AMAN · Hermès · Wonderfruit · Tomorrowland</td><td>Mayo Clinic · LEGO House</td>
+<td>Haidilao, Chewy, Changi, parkrun, Don Don Donki, Aesop, Trader Joe's, Patagonia, Chick-fil-A, Apple Store, Duolingo, Savannah Bananas, teamLab Borderless, GOV.UK, Dreamforce, 7-Eleven Japan, CrossFit, USAA</td>
+<td>Fyre Festival · Disney parks complexity</td></tr></table>
+<p>Coverage: free to ultra-luxury; physical, digital and hybrid; B2C, B2B and government; Asia, Europe, North America and Australia-origin; customers arriving euphoric, ill, grieving, bored, hungry, or just needing milk at 2am. Each case has a full dossier — primary source, customer voice, measurable outcome, shadow side — summarised in §13.</p>
+<div class="callout warn"><div class="t">Honesty rule</div><p>Where a famous claim could not be verified — AMAN staff ratios, Hermès allocation formulas, Wonderfruit's carbon accounting — this guide says so instead of repeating it. A guide about trust should be trustworthy. Scores are analyst judgements from the dossier evidence, not measurements.</p></div>
+"""
+
+CONTENT["01-what-five-stars-means.html"] = """
+<p class="lede">A hotel star rating measures facilities. This guide measures something else: what happens to the person.</p>
+<h2>The star ladder</h2>
+<table><tr><th>Stars</th><th>What the customer feels</th><th>What they do afterwards</th></tr>
+<tr><td>★</td><td>It works. Barely.</td><td>Forgets it instantly.</td></tr>
+<tr><td>★★</td><td>Reliable. No surprises.</td><td>Returns out of habit or convenience.</td></tr>
+<tr><td>★★★</td><td>Pleasant. Competent. Friendly.</td><td>Recommends if asked.</td></tr>
+<tr><td>★★★★</td><td>Memorable. Something stood out.</td><td>Tells the story when the topic comes up.</td></tr>
+<tr><td>★★★★★</td><td><b>Changed.</b> Calmer, chosen, braver, belonging, capable.</td><td>Retells it unprompted. Returns like a pilgrimage. Recruits others.</td></tr></table>
+<p>The jump from four to five is not more polish. It is a change in the customer's story about themselves: <i>I am someone who is looked after. I was chosen. I belong to these people. I can do hard things. I made this.</i> Every hero case sells that sentence; the product is the delivery vehicle.</p>
+<h2>Memory is the product</h2>
+<p>People do not remember experiences as averages. The peak–end rule — a widely used finding in behavioural research (theory sources noted in §13) — says we judge an experience largely by its most intense moment and how it ended, not by the sum of its minutes. That is why a hospital can be five-star (the peak is clarity: <i>finally, someone explained what is wrong with me</i>), why a pet-food company earns loyalty at the moment a pet dies (the ending is handled with grace), and why a two-hour queue can be forgiven if the wait itself was designed.</p>
+<p>But the study forced a correction: <b>retellability is sufficient, not necessary.</b> GOV.UK and 7-Eleven Japan are not stories anyone tells at dinner. Their five-star quality is trust compounding across hundreds of unmemorable, flawless micro-visits. For daily experiences, the goal is not a peak. It is the absence of dread.</p>
+<h2>Experience is a product, not a garnish</h2>
+<p>Pine &amp; Gilmore's Experience Economy framework separates entertainment, education, esthetics and escapism — and the cases map cleanly: Tomorrowland is escapism, LEGO House and Duolingo are education-as-play, AMAN and Aesop are esthetics, the Savannah Bananas are entertainment rebuilt from the rules up. The mistake is treating experience as decoration on a product. In the top-scoring cases, the experience is designed as deliberately as the product, with operations, staffing and economics built around it — see §10 for what happens when only the marketing is designed.</p>
+<div class="callout"><div class="t">Try this now</div><p>Write down the last experience you retold unprompted. What was the peak? How did it end? What sentence about yourself did it give you? That is your five-star reference point — and it probably cost less than you expect.</p></div>
+<h2>What five stars is not</h2>
+<ul>
+<li><b>Not price.</b> parkrun (free) outscores Hermès (ultra) in this study, 93 to 90.</li>
+<li><b>Not friendliness.</b> Smiles without systems decay; see USAA in §10.</li>
+<li><b>Not novelty.</b> teamLab astonishes but repeat-visit evidence is thin, and it scores 73 — identity, recognition and afterlife are thin. Wonder without belonging fades.</li>
+<li><b>Not control.</b> The best festival moments are emergent. You design conditions, not euphoria (§09).</li>
+<li><b>Not for everyone.</b> Don Don Donki's chaos delights hunters and exhausts others. Five-star for a tribe can be a poor fit for everyone else — and that can be a valid strategy, if chosen honestly.</li>
+</ul>
+"""
+
+CONTENT["02-eight-principles.html"] = """
+<p class="lede">Eight principles, extracted from the four hero cases, then tested — and revised — against all 26. Each case dossier scores every principle 0–5.</p>
+<table><tr><th>#</th><th>Principle</th><th>The question it answers</th><th>Weight</th></tr>
+<tr><td>1</td><td><b>One feeling</b></td><td>Can you name the transformation in one word? Peace, chosen, belonging, euphoria, held, capable.</td><td>15</td></tr>
+<tr><td>2</td><td><b>The threshold</b></td><td>Is there a designed crossing from the ordinary world into yours — the first 90 seconds?</td><td>10</td></tr>
+<tr><td>3</td><td><b>Identity</b></td><td>What does the customer become? A name, a role, a tribe — Amanjunkie, Wonderer, People of Tomorrow, parkrunner.</td><td>15</td></tr>
+<tr><td>4</td><td><b>Designed friction</b></td><td>Did you remove friction that humiliates or wastes time, and keep only friction that creates meaning — earned and visibly fair?</td><td>15</td></tr>
+<tr><td>5</td><td><b>Sensory coherence</b></td><td>Do space, sound, scent, language, packaging, staff behaviour and UI tell one story?</td><td>10</td></tr>
+<tr><td>6</td><td><b>Recognition</b></td><td>Is the customer seen — by a person who remembers them, or a tribe that accepts them?</td><td>10</td></tr>
+<tr><td>7</td><td><b>Peak &amp; ending</b></td><td>Is there a designed moment people retell, and a deliberate close with a memory object?</td><td>15</td></tr>
+<tr><td>8</td><td><b>The afterlife</b></td><td>Does it continue between visits — community, rituals of return, a relationship after the transaction?</td><td>10</td></tr></table>
+<h2>How the evidence revised the principles</h2>
+<ul>
+<li><b>Friction must be legible as fair — including to those who fail.</b> Hermès waiting creates desire for winners and resentment for losers who cannot see the rules. Disney's paid line-skipping felt extractive because it monetised a problem Disney created. Count total friction: time + money + attention + fairness, across the whole party.</li>
+<li><b>The peak need not be spectacle.</b> Mayo Clinic's peak is clarity. Chewy's is an ending. AMAN distributes micro-anticipations instead of one engineered climax — and scores 3/5 on peak, its weakest principle. That is a trade-off, not a flaw.</li>
+<li><b>Identity can be permission, not status.</b> parkrun's tail walker (mandatory in UK events) means nobody finishes last. Belonging without hierarchy scores a perfect 5.</li>
+<li><b>The threshold can be a state, not a door.</b> teamLab Borderless has no map and no fixed route; being lost <i>is</i> the threshold, sustained for the whole visit (typically 1.5–2 hours).</li>
+<li><b>Recognition scales two ways.</b> Personally (AMAN staff continuity and preference memory, Trader Joe's crew conversation) or tribally (membership recognition at festival scale — Tomorrowland reports ~400,000 across two weekends). Pick the one your economics allow.</li>
+</ul>
+<div class="callout truth"><div class="t">The operating rule underneath all eight</div>
+<p>Disney's much-quoted ordered keys — safety, courtesy, inclusion, show, efficiency — and Ritz-Carlton's three steps — warm greeting by name, anticipation, fond farewell by name — point at the same truth: <b>systems first, smiles second.</b> Every principle above fails if the basics (safety, reliability, honesty) fail. Fyre Festival is the proof by counterexample.</p></div>
+<h2>Reading the archetype chapters</h2>
+<p>§03–08 each follow the same template: the feeling, how the threshold/peak/ending work, the operations underneath, the shadow side, and <b>steal this</b> — transferable moves at low, mid and high budget. Scores quoted are weighted totals from §13.</p>
+"""
+
+CONTENT["03-serenity.html"] = """
+<p class="lede">Serenity is subtraction: remove stimulation, remove decisions, remove self-consciousness — until the guest's nervous system stands down.</p>
+<figure><img src="assets/img/serenity.jpg" alt="Serene resort pavilion at dawn"><figcaption>Illustrative image generated for this guide — not an AMAN property.</figcaption></figure>
+<h2>AMAN — recognition as a capacity (86/100)</h2>
+<p>AMAN's model is small properties, a strong sense of place, and anticipatory, non-intrusive service: needs met before they are voiced, no theatre about it. The dossier's key finding is that recognition here is not a script but a <b>capacity</b> — few guests, staff continuity and discretion make being-known structurally possible. Devotees even have a name: Amanjunkies. That is identity (§02.3) earned by restraint.</p>
+<div class="callout warn"><div class="t">Truth check</div><p>Published staff-to-guest ratios for AMAN conflict (estimates range roughly 3:1 to 6:1) and repeat-guest share estimates conflict too; AMAN does not publish these in the sources found. This guide therefore asserts the <i>model</i> — small, place-led, anticipatory — not a ratio. Anyone quoting you an exact AMAN ratio is guessing.</p></div>
+<p>AMAN's weakest principle is peak &amp; ending (3/5): there is no engineered climax, only distributed micro-anticipations. For serenity that is coherent — a climax would break the spell — but it means the memory is a mood, and moods are harder to retell than moments. The afterlife — return pilgrimages and the collection ritual among devotees — compensates.</p>
+<h2>Changi Airport — serenity inside infrastructure (79/100)</h2>
+<p>An airport is where serenity should be impossible: security, queues, anxiety. Changi — with Jewel's Rain Vortex and forest valley drawing even non-flying locals — proves the archetype works inside compulsory infrastructure. Its tension is instructive: efficiency, security and commerce compete with calm, so "one feeling" scores 4, not 5. Infrastructure can be five-star, but it must negotiate with its other jobs.</p>
+<h2>Aesop — ritual at retail scale (87/100)</h2>
+<p>Each Aesop store is locally designed, yet the ritual codes recur: the basin, the hand-washing, the unhurried consultation (documented in customer accounts; not audited store-by-store). Consistency lives in the <i>ritual and sensory codes</i>, not identical architecture. That is the scalable version of serenity: standardise the feeling, localise the shell. Watchpoint from the dossier: standardisation risk under new ownership — serenity brands are at risk from rollout templates.</p>
+<h2>Steal this</h2>
+<table><tr><th>Budget</th><th>Move</th></tr>
+<tr><td>Low</td><td>Remove one decision from arrival. Pre-fill, pre-decide, or pre-empt the first question every customer asks. Silence is a feature: cut announcements, signage and upsells, and measure complaints before and after.</td></tr>
+<tr><td>Mid</td><td>Design one constant ritual (Aesop's basin) that happens in every location/channel, and let everything else localise around it.</td></tr>
+<tr><td>High</td><td>Buy capacity for recognition: fewer customers per staff member, staff continuity on repeat visits, discretion as a trained skill. Recognition cannot be scripted into existence at high ratios.</td></tr></table>
+"""
+
+CONTENT["04-desire.html"] = """
+<p class="lede">Desire is the feeling of being chosen. Hermès is its masterclass — and its warning label.</p>
+<figure><img src="assets/img/desire.jpg" alt="Luxury boutique private salon ritual"><figcaption>Illustrative image generated for this guide — not a Hermès boutique.</figcaption></figure>
+<h2>How the ritual works (90/100)</h2>
+<p>The verified core: Kelly, Birkin and Constance bags are store-only, not sold online; craft is real and central to the house's identity; the purchase ritual — appointment, private room, the reveal, the orange box — is consistently described across customer accounts. Identity scores 5: owning the bag signals membership. Peak &amp; ending scores 5: the reveal is engineered, and the box itself is the memory object. Afterlife scores 5: repair, resale value and collector culture keep the relationship alive for years.</p>
+<div class="callout warn"><div class="t">Truth check — read before copying</div>
+<p>The exact allocation system — pre-spend thresholds, annual quotas, advisor discretion formulas — is <b>not published by Hermès</b>. What circulates is customer lore, reported inconsistently. A 2024 US class action alleged conditioning of bag sales on other purchases; Hermès denies conditioning, and the dossier could not verify the suit's procedural outcome from a strong source, so this guide does not state one. Do not build a strategy on lore.</p></div>
+<h2>The shadow: friction legible as fair</h2>
+<p>Designed friction scores only 3/5 — the lowest of any hero case. Waiting, journeying and earning create meaning <i>when the rules feel fair</i>. Opaque allocation creates the opposite for those who fail: humiliation, suspicion of favouritism, and a secondary market that rewards resellers over lovers of the craft. The principle, revised by this case: <b>if people must earn it, publish how earning works — or accept that the losers' story becomes your brand story too.</b></p>
+<h2>Steal this</h2>
+<table><tr><th>Budget</th><th>Move</th></tr>
+<tr><td>Low</td><td>Make the reveal a ritual: packaging, unboxing, handover, first-use moment. The orange box carries the memory long after the purchase.</td></tr>
+<tr><td>Mid</td><td>Real scarcity with published rules: limited runs, numbered editions, transparent waitlists with position visibility. Fair queues create desire; opaque queues create forums full of anger.</td></tr>
+<tr><td>High</td><td>Advisor relationships with continuity — the same human, remembering preferences across years — plus lifetime repair. Desire compounds when the object is maintained, not replaced.</td></tr></table>
+<p>Never steal: artificial humiliation, spend-to-unlock opacity, or gatekeeping that filters by anything other than genuine capacity and craft. That is not desire design; it is rent extraction wearing desire's clothes.</p>
+"""
+
+CONTENT["05-participation.html"] = """
+<p class="lede">Participation means the customer co-authors the experience. Done well, it produces the strongest identity in the study — because people defend what they helped build.</p>
+<figure><img src="assets/img/participation.jpg" alt="Communal festival feast under bamboo architecture"><figcaption>Illustrative image generated for this guide — not Wonderfruit.</figcaption></figure>
+<h2>Wonderfruit — sustainable hedonism (89/100)</h2>
+<p>Wonderfruit's design ethos is "sustainable hedonism": structures built to make people listen, talk, eat, drink, dance and perform together; an entrance inspired by mindful walking; shared-table feasts; workshops where you make rather than watch. The threshold scores 5 — you slow down before you arrive. The afterlife scores 5 — the land itself is rewilded between editions, so the festival's memory object is a living place.</p>
+<div class="callout warn"><div class="t">Truth check</div><p>Wonderfruit's carbon-neutral-since-2018 claim is organiser-reported; independent analysis found it not fully verifiable, with flight share and methods opaque. Attendance, return-rate and economic-impact figures are likewise organiser/media-reported without clear methods. Admire the design; audit the accounting before repeating it. Shadow: premium pricing and transport filter who can participate, and past safety reporting needs stronger verification before detailed use — see dossier.</p></div>
+<h2>parkrun — identity by permission (93/100)</h2>
+<p>Free, weekly, volunteer-led 5km: "free, weekly, for everyone, forever." A tail walker (mandatory in UK events) means nobody finishes last. Identity, threshold, friction and recognition all score 5 — with no product, no price and deliberately low-production sensory design (3/5). parkrun is the study's most important case for operators: <b>belonging can be built from ritual, permission and recognition alone.</b> Its shadow is real too — governance disputes show that even permission-based tribes must handle fairness and records carefully.</p>
+<h2>The tribe spectrum</h2>
+<table><tr><th>Case</th><th>Score</th><th>Participation mechanic</th><th>Shadow</th></tr>
+<tr><td>CrossFit</td><td>88</td><td>Shared suffering, recognition, identity inside and beyond the "box"</td><td>Belonging as pressure; identity crises when leadership fails the tribe; elite-end safety failure (2024 Games death, open-water events suspended)</td></tr>
+<tr><td>Trader Joe's</td><td>82</td><td>Curated discovery + crew recognition; no loyalty-card data layer</td><td>Private-company figures are estimates; labour questions need current checks</td></tr>
+<tr><td>Dreamforce</td><td>82</td><td>B2B festival: Trailblazer identity, giving back, year-round Trailhead community</td><td>Commercial agenda can outrun tribe purpose; insider-skewed voice</td></tr></table>
+<h2>Steal this</h2>
+<table><tr><th>Budget</th><th>Move</th></tr>
+<tr><td>Low</td><td>Give customers a role with a name and one job: host, tail walker, first-timer buddy. Roles create identity faster than logos.</td></tr>
+<tr><td>Mid</td><td>One co-creation ritual per visit — make, vote, build, perform, feast together. Spectators forget; participants recruit.</td></tr>
+<tr><td>High</td><td>A between-visits home: community, land, clubhouse, annual gathering. The afterlife is where participation compounds.</td></tr></table>
+"""
+
+CONTENT["06-euphoria.html"] = """
+<p class="lede">Euphoria is collective release inside a built world. Tomorrowland is the benchmark; the mechanics also work in a minor-league ballpark and a discount store.</p>
+<figure><img src="assets/img/euphoria.jpg" alt="Festival main stage at night with confetti"><figcaption>Illustrative image generated for this guide — not Tomorrowland.</figcaption></figure>
+<h2>Tomorrowland — membership at reported 400,000 scale (95/100)</h2>
+<p>Annual theme and mythology, an alternate universe, and an identity — People of Tomorrow — that attendees hold year-round. Identity, threshold, peak and afterlife all score 5. The dossier's sharpest evidence: when fire destroyed the main stage in 2025, the festival still delivered. <b>The system, not the icon, carries the feeling.</b> That is the difference between euphoria as design and euphoria as luck.</p>
+<div class="callout warn"><div class="t">Truth check</div><p>Attendance and nationality counts are organiser-reported and occasionally inconsistent between the organiser's own pages; sellout times and package guest counts are secondary-reported; profitability is not published. The experience design is well evidenced; the exact numbers are not.</p></div>
+<h2>Same mechanics, other worlds</h2>
+<table><tr><th>Case</th><th>Score</th><th>What it proves</th></tr>
+<tr><td>Savannah Bananas</td><td>87</td><td>Rewrite the rules to delete lulls: two-hour limit, fan-caught foul ball is an out, entertainment designed into every gap. You may redesign the product itself around feeling. Weakness: no designed closing ritual found (peak &amp; ending 3/5).</td></tr>
+<tr><td>teamLab Borderless</td><td>73</td><td>Immersion without identity: artworks move, respond, and there is no map. Astonishing, but recognition/afterlife are thin — wonder alone does not compound.</td></tr>
+<tr><td>Don Don Donki</td><td>68</td><td>Designed chaos: compression display, maze aisles, treasure hunt. The anti-AMAN — maximalist coherence. Delights hunters, exhausts others; identity and recognition score 2. Chaos is a strategy, not an accident.</td></tr></table>
+<h2>Steal this</h2>
+<table><tr><th>Budget</th><th>Move</th></tr>
+<tr><td>Low</td><td>Name your people and give them one shared ritual moment per visit — a countdown, a song, a lights-down second. Collective synchrony is cheap and unforgettable.</td></tr>
+<tr><td>Mid</td><td>Build a small world with its own language, currency, map or mythology. Worlds are remembered; venues are not.</td></tr>
+<tr><td>High</td><td>Design for the icon's failure: if your stage, star or signature moment vanished tomorrow, what carries the feeling? Build that redundancy before you need it.</td></tr></table>
+"""
+
+CONTENT["07-care.html"] = """
+<p class="lede">Care is the archetype where customers arrive vulnerable — ill, grieving, hungry, queueing, or dreading a form. It is also where five-star claims are most often exposed as marketing.</p>
+<h2>Mayo Clinic — the peak is clarity (80/100)</h2>
+<p>Patient at the centre, multispecialty teams, deliberately unhurried interactions. Recognition scores 5: being heard by experts who coordinate around you. The peak is not spectacle but understanding. Honest gaps: no verified representative satisfaction figure was found, and access/cost criticism in the dossier relies partly on older sources — care for those who reach Mayo is not the same question as who can reach it.</p>
+<h2>Chewy — care when there is nothing left to sell (86/100)</h2>
+<p>When a pet dies and a subscription is cancelled, customer accounts consistently describe refunds, suggestions to donate the food, flowers and handwritten cards. Peak &amp; ending and afterlife both score 5. The lesson generalises brutally well: <b>how you treat people at the end of the relationship is the brand.</b> Caveat: the gestures are well attested by customers but not published as a guaranteed entitlement — and the dossier makes no causal claim linking them to Chewy's financial metrics.</p>
+<h2>Everyday care</h2>
+<table><tr><th>Case</th><th>Score</th><th>Mechanic</th><th>Shadow / gap</th></tr>
+<tr><td>Patagonia</td><td>89</td><td>Repair, buy-back, resale: the peak arrives years after purchase, when the jacket returns mended. Ending refused — custody transferred.</td><td>Loyalty/revenue claims in secondary sources are thin; repair totals conflict by date/scope.</td></tr>
+<tr><td>Haidilao</td><td>84</td><td>The queue — the worst moment — is compensated at many outlets with snacks, games and — at selected outlets — manicures (services vary by outlet); service anticipates embarrassment and removes it.</td><td>Friction compensated, not removed (3/5). Employee-condition evidence is anonymous reviews; group figures need annual-report check.</td></tr>
+<tr><td>Chick-fil-A</td><td>80</td><td>"My pleasure" as trained system; longest drive-thru waits in cited 2019/2025 studies (though among the fastest once adjusted for cars in line) yet top drive-thru satisfaction — speed is not the feeling.</td><td>Its 11-year ACSI run ended June 2026 (Jersey Mike's 84, Chick-fil-A 83). Internal training language rests on an unofficially hosted document.</td></tr>
+<tr><td>GOV.UK</td><td>75</td><td>Start with user needs, not department boundaries; one clear service, designed for accessibility. Five stars as relief.</td><td>No recent representative whole-of-site satisfaction metric found; digital and assisted-access exclusion remain live shadow sides.</td></tr>
+<tr><td>7-Eleven Japan</td><td>71</td><td>Fresh-food-led convenience as neighbourhood infrastructure (delivery frequency not primary-verified in this study) at low prices, daily frequency.</td><td>Friction transferred to franchisees and night staff; customer voice skews to foreign visitors.</td></tr>
+<tr><td>USAA</td><td>67</td><td>Historically elite member care for military families — now a decay case (§10).</td><td>Regulator-penalty claims unverified against primary sources in this pass; verify before publishing.</td></tr></table>
+<h2>Steal this</h2>
+<table><tr><th>Budget</th><th>Move</th></tr>
+<tr><td>Low</td><td>Fix the worst moment first: the queue, the cancellation, the bad-news call, the form. Script dignity there before adding delight anywhere else.</td></tr>
+<tr><td>Mid</td><td>One unrequired gesture at relationship endings — refunds without interrogation, a handwritten note, a donation path. Endings are retold.</td></tr>
+<tr><td>High</td><td>Coordinate around the person, Mayo-style: one coordinated team and plan, no repeating your story to five departments. Being known is the care.</td></tr></table>
+"""
+
+CONTENT["08-mastery-play.html"] = """
+<p class="lede">Mastery &amp; Play: progress you can see, failure that doesn't humiliate, and a peak the customer authors themselves.</p>
+<h2>LEGO House — the visitor authors the peak (87/100)</h2>
+<p>Four play zones, a wristband that recognises you and saves your creations, identity and recognition both 5/5. The peak is not performed for you; you build it. Honest economics: standalone results are weak (a small 2023/24 net loss despite NPS 84 and 337,000 guests in 2024) — mastery experiences may be brand investments, not profit centres, and should be budgeted as such. Truth check: the often-repeated "freshly moulded bricks on exit" claim was not verified; do not publish it as fact.</p>
+<h2>Apple Store — breakdown reframed as rescue (77/100)</h2>
+<p>Stores as town squares: learn, get help, participate — not only buy. Sensory coherence 5/5. But recognition scores 3 and designed friction 3: repair capture and appointment friction cut against the mastery story. A reported 2026 redesign is report-only, not Apple-confirmed. Lesson: mastery brands are judged at the service desk, not the launch keynote.</p>
+<h2>Duolingo — streaks, and where play becomes pressure (82/100)</h2>
+<p>Visible progress, leagues, often-gentle failure — though hearts, streak anxiety and energy limits can punish beginners — daily frequency at free/low price, with scale anchored in SEC filings (64.9M average daily active users in the three months ended 30 Sep 2026). The counterexample test splits its friction in two: streaks are mostly earned and fair; energy/paywall mechanics that drain even on perfect lessons feel extractive. Same app, both sides of the friction line. Independent evidence for advanced fluency from the app alone is weak — mastery theatre is not mastery.</p>
+<h2>Steal this</h2>
+<table><tr><th>Budget</th><th>Move</th></tr>
+<tr><td>Low</td><td>Make progress visible: a streak, a map, a before/after, a saved creation. People return to what they can see growing.</td></tr>
+<tr><td>Mid</td><td>Design failure to be safe and instructive — retry without shame, help without a sales pitch. Humiliation kills learning and loyalty together.</td></tr>
+<tr><td>High</td><td>A place (physical or digital) whose main job is practice and play, budgeted honestly as brand investment with its own success metrics.</td></tr></table>
+"""
+
+CONTENT["09-festival-question.html"] = """
+<p class="lede">The question that started this guide: are music festivals harder to make five-star, because their value is people connecting like kids — raw and genuine?</p>
+<h2>Short answer</h2>
+<p><b>Harder to control. Not harder to make great.</b> A resort controls nearly every touchpoint for a small number of guests (properties are few-roomed; exact scale is unpublished). A festival controls almost none of the variables that matter most — weather, crowd mood, who you stand next to — for tens or hundreds of thousands. So the design task inverts:</p>
+<table><tr><th></th><th>Controlled experience (AMAN)</th><th>Emergent experience (festival)</th></tr>
+<tr><td>Design object</td><td>The moment itself</td><td>The conditions for moments</td></tr>
+<tr><td>Operations</td><td>Invisible, anticipatory</td><td>Invisible <i>and</i> load-bearing: water, shade, flow, safety, toilets</td></tr>
+<tr><td>Emotion</td><td>Lowered arousal: peace</td><td>Raised arousal: euphoria, belonging</td></tr>
+<tr><td>Failure mode</td><td>A visible seam breaks the spell</td><td>Over-polish kills rawness; under-build kills trust</td></tr>
+<tr><td>Memory</td><td>A mood, retold softly</td><td>Stories, retold loudly, with co-authors</td></tr></table>
+<h2>Why "like kids" is the product</h2>
+<p>Both archetypes remove self-consciousness — AMAN by removing stimulation and audience, festivals by dissolving the individual into a crowd that gives permission to play. Childlike connection is not a by-product to be tidied; it is the transformation being sold. Over-scripting it (forced fun, phone-mediated everything, monetised spontaneity) destroys the asset. Under-building the base (Fyre) destroys it faster.</p>
+<h2>The festival formula from the evidence</h2>
+<ul>
+<li><b>Invisible operations, maximal emotion.</b> Wonderfruit's mindful threshold and Tomorrowland's identity system sit on top of serious logistics. Safety and flow are the licence to feel.</li>
+<li><b>Identity before arrival — or formed at the threshold.</b> Tomorrowland's People of Tomorrow arrive pre-recognised; Wonderfruit forms identity through its threshold ritual and shared practice on site. Either way, strangers must not stay strangers.</li>
+<li><b>Designed serendipity.</b> Shared tables, workshops, wandering routes (teamLab's no-map principle) — collisions you cannot schedule but can make likely.</li>
+<li><b>An afterlife.</b> Rewilded land, year-round community, next year's mythology. The festival ends; the belonging must not.</li>
+</ul>
+<div class="callout"><div class="t">For non-festival operators</div><p>Ask which of your moments should be controlled and which should be emergent. Most brands over-control the emergent ones (community, play, discovery) and under-build the controlled ones (arrival, queue, ending, complaint). Swap the effort.</p></div>
+"""
+
+CONTENT["10-failure-and-decay.html"] = """
+<p class="lede">A foolproof guide must explain failure. Three distinct ways five-star dies: never built, eroded by complexity, and drained by underinvestment.</p>
+<h2>Fyre Festival — the promise without operations (6/100)</h2>
+<p>Sold as luxury villas and gourmet dining on a private island; guests arrived to disaster-relief tents, inadequate infrastructure and cheese sandwiches; the event was cancelled. Court-established facts include a six-year sentence and investor losses above US$24m. Every principle scores 0–1 on delivered experience. The lesson is not "don't market." It is that <b>the one feeling is a promise operations must keep at scale</b> — and status identity sold without delivery shames customers rather than merely disappointing them. Fairness notes: not everyone involved was criminally charged, and upper ticket-price figures remain media-reported.</p>
+<h2>Disney parks — magic eroded by complexity (69/100)</h2>
+<p>Not a collapse — a partial erosion inside a still-strong experience, with the world's two most-visited parks in 2024. Paid line-skipping replaced free systems, then was renamed, variably priced and split into tiers; guest reporting describes a "designated scroller" glued to a phone from 7am. Designed friction scores 2/5. The refined principle: <b>count total friction — time, money, attention, fairness — across the whole party</b>, not queue minutes saved for the buyer. Disney-shared double-digit gains in ease of use and overall experience at Walt Disney World after 2024 (reported via Disney Tourist Blog) suggest the diagnosis was shared internally; Disneyland's change was largely rename-only, so do not generalise across resorts. No single representative public satisfaction series was found; treat dissatisfaction scale as directional.</p>
+<h2>USAA — decay: the identity reservoir drains (67/100 current)</h2>
+<p>Historically elite care for military families; recent reporting describes decline. Operator-reported retention is 96% even as complaint evidence mounts — a pattern consistent with identity and switching costs masking decay, though no verified time series proves the trend. Counterweight: USAA ranked highest in J.D. Power's 2025 individual-annuity study, albeit product-specific. That is the trap: <b>retention is not delight.</b> By the time churn moves, the reservoir is empty. Measure feeling directly (complaint themes, effort scores, employee voice), not just whether people left.</p>
+<h2>The shadow-side checklist</h2>
+<ul>
+<li><b>Gatekeeping</b> (Hermès): who fails, and can they see why?</li>
+<li><b>Manipulation</b> (Duolingo energy mechanics): does the mechanic serve the customer's goal or only yours?</li>
+<li><b>Labour transfer</b> (reported for 7-Eleven Japan and Haidilao on secondary/anonymous evidence — verify before asserting): whose exhaustion pays for the customer's ease?</li>
+<li><b>Exclusion</b> (CrossFit pressure, Donki accessibility): who cannot participate, and is that chosen or accidental?</li>
+<li><b>Complexity creep</b> (Disney): what did you add this year that customers must now learn?</li>
+<li><b>Promise gap</b> (Fyre, Wonderfruit accounting): can operations and evidence cash every cheque marketing writes?</li>
+</ul>
+"""
+
+SCORECARD_JS = """
+<div class="callout"><div class="t">Interactive scorecard — drag honestly</div>
+<div id="sliders"></div>
+<p><span class="bigscore" id="total">–</span> <span style="font-size:20px;color:var(--mut)">/ 100</span></p>
+<p id="verdict" style="font-size:18px"></p><p id="weakest"></p>
+<p style="font-size:13px;color:var(--mut)">Benchmarks from the study: Tomorrowland 95 · parkrun 93 · Hermès 90 · positive-case average 82.4 · Disney complexity 69 · Fyre 6. Scores are judgements, not measurements — score as your toughest customer would.</p></div>
+<script>
+const P=[["One feeling",15,"Can you name the transformation in one word?"],["Threshold",10,"First 90 seconds designed?"],["Identity",15,"What does the customer become?"],["Designed friction",15,"Earned and visibly fair?"],["Sensory coherence",10,"One story across every sense and screen?"],["Recognition",10,"Seen by a person or a tribe?"],["Peak & ending",15,"A retold moment and a deliberate close?"],["Afterlife",10,"Alive between visits?"]];
+const wrap=document.getElementById('sliders');
+P.forEach((p,i)=>{wrap.innerHTML+=`<div class="slider-row"><label><b>${p[0]}</b><br><small>${p[2]}</small></label><input type="range" min="0" max="5" step="1" value="3" id="s${i}"><b id="v${i}">3/5</b></div>`});
+function calc(){let t=0,weak=0,wv=9;P.forEach((p,i)=>{const v=+document.getElementById('s'+i).value;document.getElementById('v'+i).textContent=v+'/5';t+=v/5*p[1];if(v<wv){wv=v;weak=i}});
+document.getElementById('total').textContent=Math.round(t);
+document.getElementById('verdict').textContent=t>=90?"Five-star territory — now protect it from decay (§10).":t>=80?"Four-plus: memorable. One principle is holding you back.":t>=65?"Three-plus: pleasant and competent. Customers recommend if asked.":t>=45?"Reliable, forgettable. Start with the threshold and ending (§12).":"Fix operations and honesty before designing feelings (§10).";
+document.getElementById('weakest').innerHTML="Weakest principle: <b>"+P[weak][0]+"</b> — "+P[weak][2]+" Start there; the playbook (§12) sequences the fixes.";}
+P.forEach((p,i)=>document.getElementById('s'+i).oninput=calc);calc();
+</script>
+"""
+
+CONTENT["11-scorecard.html"] = """
+<p class="lede">The same eight principles, the same weights, applied to all 26 cases. Now apply them to yourself.</p>
+""" + SCORECARD_JS + """
+<h2>How to score honestly</h2>
+<ul>
+<li><b>Score delivered, not advertised.</b> Fyre's brochure promised five stars (illustration, not a scored claim). Its delivered experience scores 6.</li>
+<li><b>Score as the failing customer.</b> Hermès through the eyes of the person who waited, hoped, and got nothing. Disney through the designated scroller.</li>
+<li><b>Evidence or it didn't happen.</b> A 5 needs a mechanism you can point to — a ritual, a system, a name — not an intention.</li>
+<li><b>Re-score quarterly.</b> Decay (USAA) is invisible in retention and obvious in principle scores, especially friction and recognition.</li>
+</ul>
+<h2>All 26 cases, ranked</h2>
+<table><tr><th>Case</th><th>Archetype</th><th>/100</th><th>Case</th><th>Archetype</th><th>/100</th></tr>
+<tr><td>Tomorrowland</td><td>Euphoria</td><td>95</td><td>Trader Joe's</td><td>Participation/Discovery</td><td>82</td></tr>
+<tr><td>parkrun</td><td>Participation</td><td>93</td><td>Duolingo</td><td>Mastery-Play</td><td>82</td></tr>
+<tr><td>Hermès</td><td>Desire</td><td>90</td><td>Dreamforce</td><td>Participation</td><td>82</td></tr>
+<tr><td>Wonderfruit</td><td>Participation</td><td>89</td><td>Mayo Clinic</td><td>Care</td><td>80</td></tr>
+<tr><td>Patagonia</td><td>Care</td><td>89</td><td>Chick-fil-A</td><td>Care</td><td>80</td></tr>
+<tr><td>CrossFit</td><td>Participation</td><td>88</td><td>Changi Airport</td><td>Serenity</td><td>79</td></tr>
+<tr><td>LEGO House</td><td>Mastery-Play</td><td>87</td><td>Apple Store</td><td>Mastery-Play</td><td>77</td></tr>
+<tr><td>Aesop</td><td>Serenity</td><td>87</td><td>GOV.UK</td><td>Care</td><td>75</td></tr>
+<tr><td>Savannah Bananas</td><td>Euphoria/Participation</td><td>87</td><td>teamLab Borderless</td><td>Participation</td><td>73</td></tr>
+<tr><td>AMAN</td><td>Serenity</td><td>86</td><td>USAA (decay, current)</td><td>Care</td><td>67</td></tr>
+<tr><td>Chewy</td><td>Care</td><td>86</td><td>7-Eleven Japan</td><td>Care</td><td>71</td></tr>
+<tr><td>Haidilao</td><td>Care</td><td>84</td><td>Disney complexity</td><td>Negative</td><td>69</td></tr>
+<tr><td colspan="3"></td><td>Don Don Donki</td><td>Euphoria/Discovery</td><td>68</td></tr>
+<tr><td colspan="3"></td><td>Fyre Festival</td><td>Negative</td><td>6</td></tr></table>
+<p>Read the table correctly: it ranks <i>experience design against this framework</i>, not business quality, profitability or virtue. Donki at 68 is a successful business with a deliberately narrow tribe. GOV.UK at 75 serves everyone, including people who never chose it — arguably the hardest job on the list.</p>
+"""
+
+CONTENT["12-thirty-day-playbook.html"] = """
+<p class="lede">Four weeks. One fix at a time, in the order this guide recommends. Tick items off — they save in your browser. Print this page if you work on paper.</p>
+<h2>Week 1 — Map it (days 1–7)</h2>
+<ul class="check">
+<li><input type="checkbox"><span><b>Day 1:</b> Name your one feeling in one word. If you need a sentence, you have three feelings — pick the one customers would retell.</span></li>
+<li><input type="checkbox"><span><b>Day 2:</b> Walk the whole journey as a first-timer: before, threshold, middle, peak, ending, afterlife. Photograph every seam.</span></li>
+<li><input type="checkbox"><span><b>Day 3:</b> Find the worst moment — queue, form, cancellation, bad news. Ask five customers; believe them over your dashboard.</span></li>
+<li><input type="checkbox"><span><b>Day 4:</b> Score yourself on §11 as your toughest customer. Write the evidence for each score.</span></li>
+<li><input type="checkbox"><span><b>Day 5–7:</b> Friction audit: list every wait, form, fee and rule. Label each <i>earned/fair</i> or <i>extractive</i>. Extractive friction is your first deletion list.</span></li>
+</ul>
+<h2>Week 2 — Fix the threshold and the ending (days 8–14)</h2>
+<ul class="check">
+<li><input type="checkbox"><span>Design the first 90 seconds: what is seen, heard, smelled, said? Remove one decision and one sign.</span></li>
+<li><input type="checkbox"><span>Design the close: a farewell by name, a summary, a memory object — physical or digital — worth keeping.</span></li>
+<li><input type="checkbox"><span>Fix the worst moment from Week 1, even imperfectly. Compensate what you cannot remove — transparently, comfortably and optionally, or compensation just normalises a bad queue (Haidilao rules).</span></li>
+<li><input type="checkbox"><span>Script dignity for endings: cancellation, complaint, refund, goodbye. No interrogation.</span></li>
+</ul>
+<h2>Week 3 — Design one peak (days 15–21)</h2>
+<ul class="check">
+<li><input type="checkbox"><span>Choose your peak type: spectacle (Tomorrowland), clarity (Mayo), authorship (LEGO), recognition (AMAN), or ending (Chewy).</span></li>
+<li><input type="checkbox"><span>Build the smallest version that a customer would retell unprompted. Test on ten real customers.</span></li>
+<li><input type="checkbox"><span>Check the shadow: who is excluded, who labours, what breaks at 10× volume?</span></li>
+</ul>
+<h2>Week 4 — Name the tribe, start the afterlife (days 22–30)</h2>
+<ul class="check">
+<li><input type="checkbox"><span>Name your people and give them a role, not just a label. Permission beats status unless status is honestly the product.</span></li>
+<li><input type="checkbox"><span>Create one between-visits ritual: a weekly moment, a repair path, a community space, a return reason that is not a discount.</span></li>
+<li><input type="checkbox"><span>Re-score on §11. Set the quarterly re-score date now — decay is a standing risk (§10).</span></li>
+<li><input type="checkbox"><span>Write your promise-gap list: every claim marketing makes that operations cannot yet cash. Fix or delete each one.</span></li>
+</ul>
+<div class="callout truth"><div class="t">The follow-through rule</div><p>Do not start Week 3 until Week 2 ships. Peaks built on broken thresholds and endings are Fyre with better catering.</p></div>
+"""
+
+CONTENT["13-evidence-and-sources.html"] = """
+<p class="lede">How this guide knows what it claims — and what it refuses to claim.</p>
+<h2>Method</h2>
+<ul>
+<li><b>26 dossiers, one template:</b> one feeling, threshold, identity, designed friction, sensory coherence, recognition, peak &amp; ending, afterlife, operations, measurable outcomes, shadow side + counterexample test, transferable moves, scorecard inputs.</li>
+<li><b>Three evidence types per case:</b> primary/operator source, customer-voice source, measurable-outcome source — or an explicit "not found."</li>
+<li><b>Confidence labelled</b> per dossier; unofficial claims (allocation lore, staff ratios) marked as such, never laundered into facts.</li>
+<li><b>Counterexample test:</b> every principle had to survive a case that challenges it; §02 lists the revisions that resulted.</li>
+<li><b>Verified counts:</b> 26/26 dossiers, 45,827 words, every file with all 13 sections plus sources (checked 12 Dec 2026).</li>
+</ul>
+<h2>Selected claims to verify before publishing elsewhere</h2>
+<table><tr><th>Claim</th><th>Status</th></tr>
+<tr><td>AMAN staff ratios, repeat-guest share</td><td>Conflicting estimates; unpublished by AMAN</td></tr>
+<tr><td>Hermès allocation / pre-spend / quota; lawsuit outcome</td><td>Customer lore; allegations denied; outcome unverified</td></tr>
+<tr><td>Wonderfruit carbon-neutral, attendance, return rate, impact</td><td>Organiser-reported; methods opaque; carbon not fully verifiable</td></tr>
+<tr><td>Tomorrowland attendance / nationalities / sellout times</td><td>Organiser/secondary-reported; internally inconsistent</td></tr>
+<tr><td>LEGO House fresh-brick exit ritual</td><td>Not verified — do not publish as fact</td></tr>
+<tr><td>Haidilao group-wide figures</td><td>Secondary synthesis — check annual report</td></tr>
+<tr><td>USAA penalties / orders / review scores</td><td>Secondary aggregator — verify vs primary regulators</td></tr>
+<tr><td>Trader Joe's SKU / private-label share; labour status</td><td>Secondary estimates; private company; check current status</td></tr>
+<tr><td>Apple Store 2026 redesign</td><td>Report-only, not Apple-confirmed</td></tr>
+<tr><td>Chick-fil-A internal training language</td><td>Unofficially hosted internal document</td></tr>
+<tr><td>Disney guest dissatisfaction scale</td><td>Directional only; no representative public series found</td></tr></table>
+<h2>Limits of this study</h2>
+<ul>
+<li>Scores are one analyst framework's judgements, not inter-rater validated. Treat rankings as arguments, not verdicts.</li>
+<li>Customer voice skews toward enthusiasts and complainers; silent majorities are under-represented in every case.</li>
+<li>Profitability is unpublished for several heroes (AMAN, Tomorrowland, Wonderfruit). Five-star feeling and five-star economics are different claims.</li>
+<li>Reserve bench for a second edition: Burning Man, Airbnb, Starbucks, Lexus, Tsutaya, Erewhon, Singapore Airlines, IKEA, Costco, and Eleven Madison Park (story only).</li>
+</ul>
+<p>Full dossiers with numbered sources accompany this guide in the research folder (<span style="font-family:var(--mono)">dossiers/01–26</span>). If a claim in this guide matters to a decision, read its dossier before acting.</p>
+"""
+
+def strip_tags(s):
+    return re.sub(r'<[^>]+>', '', s)
+
+def main():
+    for page in PAGES:
+        body = CONTENT[page[1]]
+        with open(f'{ROOT}/{page[1]}', 'w') as f:
+            f.write(shell(page, body))
+        md_name = page[1].replace('.html', '.md')
+        with open(f'{ROOT}/content/{md_name}', 'w') as f:
+            f.write(f"# {page[0]} {page[2]}\n\n{strip_tags(body)}\n")
+    with open(f'{ROOT}/.nojekyll', 'w') as f: f.write('')
+    with open(f'{ROOT}/robots.txt', 'w') as f: f.write('User-agent: *\nAllow: /\n')
+    cfg = {"title": "The Five-Star Feeling", "version": "1.0", "date": "2026-12-12",
+           "cases": 26, "pages": [{"num": p[0], "file": p[1], "title": p[2]} for p in PAGES]}
+    with open(f'{ROOT}/content/_config.json', 'w') as f: json.dump(cfg, f, indent=2)
+    search = [{"file": p[1], "title": p[2], "keywords": p[6]} for p in PAGES]
+    with open(f'{ROOT}/content/_search.json', 'w') as f: json.dump(search, f, indent=2)
+    with open(f'{ROOT}/README.md', 'w') as f:
+        f.write("# The Five-Star Feeling\n\nStatic HTML guide in the brand-guide framework: "
+                "index + 13 numbered section pages, content/*.md mirrors, assets/css|js|img, "
+                "search (Ctrl-K), interactive scorecard (§11), persistent 30-day checklist (§12).\n\n"
+                "Open index.html in a browser, or serve the folder with any static host. "
+                "Research dossiers live in ../dossiers (01-26) with ../INDEX.md.\n")
+    print("built", len(PAGES), "pages")
+
+if __name__ == '__main__':
+    main()

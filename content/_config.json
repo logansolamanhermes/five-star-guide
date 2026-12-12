@@ -1,0 +1,78 @@
+{
+  "title": "The Five-Star Feeling",
+  "version": "1.0",
+  "date": "2026-12-12",
+  "cases": 26,
+  "pages": [
+    {
+      "num": "00",
+      "file": "index.html",
+      "title": "Overview & Contents"
+    },
+    {
+      "num": "01",
+      "file": "01-what-five-stars-means.html",
+      "title": "What Five Stars Actually Means"
+    },
+    {
+      "num": "02",
+      "file": "02-eight-principles.html",
+      "title": "The Eight Principles"
+    },
+    {
+      "num": "03",
+      "file": "03-serenity.html",
+      "title": "Serenity \u2014 AMAN, Changi, Aesop"
+    },
+    {
+      "num": "04",
+      "file": "04-desire.html",
+      "title": "Desire \u2014 Herm\u00e8s"
+    },
+    {
+      "num": "05",
+      "file": "05-participation.html",
+      "title": "Participation \u2014 Wonderfruit & the Tribes"
+    },
+    {
+      "num": "06",
+      "file": "06-euphoria.html",
+      "title": "Euphoria \u2014 Tomorrowland & Designed Joy"
+    },
+    {
+      "num": "07",
+      "file": "07-care.html",
+      "title": "Care \u2014 When People Are Vulnerable"
+    },
+    {
+      "num": "08",
+      "file": "08-mastery-play.html",
+      "title": "Mastery & Play \u2014 LEGO, Apple, Duolingo"
+    },
+    {
+      "num": "09",
+      "file": "09-festival-question.html",
+      "title": "Are Festivals Harder?"
+    },
+    {
+      "num": "10",
+      "file": "10-failure-and-decay.html",
+      "title": "Failure & Decay \u2014 Fyre, Disney, USAA"
+    },
+    {
+      "num": "11",
+      "file": "11-scorecard.html",
+      "title": "The Five-Star Scorecard"
+    },
+    {
+      "num": "12",
+      "file": "12-thirty-day-playbook.html",
+      "title": "The 30-Day Playbook"
+    },
+    {
+      "num": "13",
+      "file": "13-evidence-and-sources.html",
+      "title": "Evidence, Sources & Honest Gaps"
+    }
+  ]
+}
