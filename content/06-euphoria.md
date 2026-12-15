@@ -4,9 +4,9 @@ Euphoria is collective release inside a built world. Tomorrowland is the benchma
 
 Illustrative image generated for this guide — not Tomorrowland.
 
-Tomorrowland — membership at reported 400,000 scale (95/100)
+Tomorrowland — reported attendance of ~400,000 (95/100)
 
-Annual theme and mythology, an alternate universe, and an identity — People of Tomorrow — that attendees hold year-round. Identity, threshold, peak and afterlife all score 5. The dossier's sharpest evidence: when fire destroyed the main stage in 2025, the festival still delivered. The system, not the icon, carries the feeling. That is the difference between euphoria as design and euphoria as luck.
+Annual theme and mythology, an alternate universe, and an identity — People of Tomorrow — that attendees hold year-round. Identity, threshold, peak and afterlife all score 5. Reported evidence: after a 2025 main-stage fire, the festival went ahead. One event suggests — it does not show, and satisfaction evidence is not in the dossier — that the system, not the icon, carries the feeling. Treat it as a prompt to build redundancy, not as proof.
 
 Truth check
 

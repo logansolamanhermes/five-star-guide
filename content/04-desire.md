@@ -6,7 +6,7 @@ Illustrative image generated for this guide — not a Hermès boutique.
 
 How the ritual works (90/100)
 
-The verified core: Kelly, Birkin and Constance bags are store-only, not sold online; craft is real and central to the house's identity; the purchase ritual — appointment, private room, the reveal, the orange box — is consistently described across customer accounts. Identity scores 5: owning the bag signals membership. Peak & ending scores 5: the reveal is engineered, and the box itself is the memory object. Afterlife scores 5: repair, resale value and collector culture keep the relationship alive for years.
+The verified core: Kelly, Birkin and Constance bags are store-only, not sold online; craft is real and central to the house's identity; the purchase ritual — appointment, private room, the reveal, the orange box — is consistently described across customer accounts. Identity scores 5: owning the bag signals membership. Peak & ending scores 5: the reveal is engineered, and the box itself is the memory object. Afterlife scores 5: repair and collector culture keep the relationship alive for years (resale value is deliberately not credited here, given the shadow side below).
 
 Truth check — read before copying
 

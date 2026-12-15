@@ -2,7 +2,7 @@
 
 Verified 2026-12-12: 26/26 dossiers on disk, 45,827 words total, every file has
 14 headings (13 template sections + Sources), every dossier has primary + customer
-+ metric sources. Weighted score uses weights 15/10/15/15/10/10/15/10 across
+sources, and a metric source or an explicit "not found" (see §13 of the guide). Weighted score uses weights 15/10/15/15/10/10/15/10 across
 One feeling / Threshold / Identity / Designed friction / Sensory coherence /
 Recognition / Peak & ending / Afterlife (each scored 0-5 in its dossier).
 
@@ -25,18 +25,17 @@ Recognition / Peak & ending / Afterlife (each scored 0-5 in its dossier).
 | 15 | Chick-fil-A | Care | 5/4/3/5/4/4/3/4 | 80 |
 | 16 | Apple Store | Mastery-Play | 4/4/4/3/5/3/4/4 | 77 |
 | 17 | Duolingo | Mastery-Play | 5/5/4/3/4/3/4/5 | 82 |
-| 18 | Savannah Bananas | Euphoria/Participation | 5/5/4/5/4/4/3/5 | 87 |
-| 19 | teamLab Borderless | Euphoria/Participation | 5/3/3/4/5/3/3/3 | 73 |
-| 20 | GOV.UK | Care | 5/4/2/5/4/3/3/4 | 75 |
+| 18 | Savannah Bananas | Euphoria (Participation secondary) | 5/5/4/5/4/4/3/5 | 87 |
+| 19 | teamLab Borderless | Euphoria (Participation secondary) | 5/3/3/4/5/3/3/3 | 73 |
+| 20 | GOV.UK | Care (Reliability secondary) | 5/4/2/5/4/3/3/4 | 75 |
 | 21 | Salesforce Dreamforce | Participation | 5/4/5/3/4/4/3/5 | 82 |
-| 22 | 7-Eleven Japan | Care | 5/4/2/4/4/3/2/5 | 71 |
+| 22 | 7-Eleven Japan | Care (Reliability secondary) | 5/4/2/4/4/3/2/5 | 71 |
 | 23 | CrossFit | Participation | 5/4/5/4/4/5/4/4 | 88 |
 | 24 | USAA (decay) | Care | 3/4/5/2/3/3/3/4 current (one feeling 5 historically = 73) | 67 |
 | 25 | Fyre Festival (negative) | Negative | 1/0/1/0/0/0/0/0 | 6 |
 | 26 | Disney parks complexity (negative) | Negative | 4/3/3/2/4/4/4/4 | 69 |
 
-Positive-case average: 82.4/100 (USAA scored on current feeling). Scores are analyst judgements from dossier
-evidence, not measurements; the guide must say so.
+Curated-exemplar average: 82.4/100 over the 24 non-negative cases (USAA scored on current feeling) — not a population norm. Scores are analyst judgements from dossier evidence, not measurements. Read as tiers (±3 minimum), not ranks.
 
 ## Coverage
 - Price: free (parkrun, GOV.UK, Duolingo core) to ultra (AMAN, Hermes)

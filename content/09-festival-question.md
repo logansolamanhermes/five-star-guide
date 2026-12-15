@@ -4,7 +4,7 @@ The question that started this guide: are music festivals harder to make five-st
 
 Short answer
 
-Harder to control. Not harder to make great. A resort controls nearly every touchpoint for a small number of guests (properties are few-roomed; exact scale is unpublished). A festival controls almost none of the variables that matter most — weather, crowd mood, who you stand next to — for tens or hundreds of thousands. So the design task inverts:
+Harder to control. On this sample, not harder to make great — two premium, design-led festivals reached the top tier; the study has no mid-tier festival sample and cannot show festivals in general are no harder. A resort controls nearly every touchpoint for a small number of guests (properties are few-roomed; exact scale is unpublished). A festival controls almost none of the variables that matter most — weather, crowd mood, who you stand next to — for tens or hundreds of thousands. So the design task inverts:
 
  | Controlled experience (AMAN) | Emergent experience (festival)
 

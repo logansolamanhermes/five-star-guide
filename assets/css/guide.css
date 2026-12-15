@@ -61,3 +61,15 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding-top:18px;color:v
 @media(max-width:640px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}article p,article li{font-size:16px}.hero p{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media print{.hero img{display:none}.hero{background:#fff;color:#000}.hero p{color:#000}.searchbox,.burger{display:none!important}article a[href^="http"]::after{content:" (" attr(href) ")";font-size:11px;color:#444}h2{break-after:avoid}table,.callout,.card{break-inside:avoid}}
+/* v2.1 audit fixes */
+html{scroll-padding-top:72px}
+.hero.plain{padding:52px 44px 40px}
+.hero.plain p{max-width:720px;color:#f2ecdc;font-size:18px;margin:0}
+.stars{color:#7a5f0c}
+.brand small{font-size:11px}
+.prevnext small{font-size:11px}
+.hero .cap{background:linear-gradient(transparent,rgba(10,16,30,.7))}
+.side{height:calc(100vh - 57px);height:calc(100dvh - 57px)}
+@media(max-width:900px){.hero.plain{padding:36px 20px 30px}.searchbtn kbd{display:none}}
+@media(max-width:640px){.slider-row{grid-template-columns:1fr;gap:6px}}
+@media print{.hero .kicker{color:#555}.stars{color:#555}#scorecard-app input,#scorecard-app button{display:none}}

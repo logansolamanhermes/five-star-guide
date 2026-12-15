@@ -4,7 +4,7 @@
 
 Ask what a five-star experience is and most people picture luxury: a resort, a handbag, a festival main stage. This guide started with exactly those examples — AMAN, buying a bag at Hermès, Wonderfruit, Tomorrowland — then tried to break its own theory against 22 more cases: a hospital, a free weekly run, a pet-food company, an airport, a government website, a convenience store, and two famous failures.
 
-The theory survived, but it changed. Price alone does not explain the ranking — with only 26 cases and no price term in the instrument, that is as far as the evidence goes. The highest-scoring case is Tomorrowland (95) — but second is parkrun (93), free and volunteer-led every Saturday, ahead of Hermès (90) and AMAN (86). A government website scores 75. A discount store full of deliberate chaos scores 68 and still teaches something the resort cannot.
+The theory survived, but it changed. Price alone does not explain the ranking — with only 26 cases and no price term in the instrument, that is as far as the evidence goes. The highest-scoring case is Tomorrowland (95) — and parkrun (93), free and volunteer-led every Saturday, sits in the same top tier as Hermès (90) — within score-reading error of each other (§11). A government website scores 75. A discount store full of deliberate chaos scores 68 and still teaches something the resort cannot.
 
 The thesis
 
@@ -39,6 +39,8 @@ The study at a glance
 Hero cases | Archetype co-leads | Mini-cases | Negative cases
 
 AMAN · Hermès · Wonderfruit · Tomorrowland | Mayo Clinic · LEGO House | Haidilao, Chewy, Changi, parkrun, Don Don Donki, Aesop, Trader Joe's, Patagonia, Chick-fil-A, Apple Store, Duolingo, Savannah Bananas, teamLab Borderless, GOV.UK, Dreamforce, 7-Eleven Japan, CrossFit, USAA | Fyre Festival · Disney parks complexity
+
+"Co-leads" are chosen to teach their archetype's design question, not because they hold its highest score.
 
 Coverage: free to ultra-luxury; physical, digital and hybrid; B2C, B2B and government; Asia, Europe, North America and Australia-origin; customers arriving euphoric, ill, grieving, bored, hungry, or just needing milk at 2am. Each case has a full dossier — primary source, customer voice, measurable outcome, shadow side — summarised in §13.
 

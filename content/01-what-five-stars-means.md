@@ -22,7 +22,7 @@ Memory is the product
 
 People do not remember experiences as averages. The peak–end rule — a widely used finding in behavioural research (theory sources noted in §13) — says we judge an experience largely by its most intense moment and how it ended, not by the sum of its minutes. That is why a hospital can be five-star (the peak is clarity: finally, someone explained what is wrong with me), why a pet-food company earns loyalty at the moment a pet dies (the ending is handled with grace), and why a two-hour queue can be forgiven if the wait itself was designed.
 
-But the study forced a correction: retellability is sufficient, not necessary. GOV.UK and 7-Eleven Japan are not stories anyone tells at dinner. Their five-star quality is trust compounding across hundreds of unmemorable, flawless micro-visits. For daily experiences, the goal is not a peak. It is the absence of dread.
+But the study forced a correction: retellability is sufficient, not necessary. GOV.UK and 7-Eleven Japan are not stories anyone tells at dinner. Their quality is trust compounding across hundreds of unmemorable, flawless micro-visits. For daily experiences, the goal is not a peak. It is the absence of dread.
 
 Experience is a product, not a garnish
 
@@ -30,7 +30,7 @@ Pine & Gilmore's Experience Economy framework separates entertainment, education
 
 What would prove this guide wrong?
 
-A framework that cannot fail is a slogan. This one fails if: a case scoring 4–5 on all eight principles produces no return, referral or retelling; a case scoring 0–2 produces all three; or an intervention that moves a principle does not move customer behaviour. None of the 26 cases is an intervention study — all are cross-sectional — so treat the principles as well-evidenced hypotheses awaiting exactly that test (§13).
+A framework that cannot fail is a slogan. Predeclared test: cases scoring 4–5 on every principle should show return, referral or retelling evidence stronger than a matched case scoring 3 or below on at least three principles; and an intervention that moves a principle should move customer behaviour. That test is unrun: none of the 26 cases is an intervention study, outcomes are largely organiser-reported, and all cases are cross-sectional. Treat the principles as analyst-scored hypotheses awaiting exactly that test (§13).
 
 Try this now
 
@@ -38,7 +38,7 @@ Write down the last experience you retold unprompted. What was the peak? How did
 
 What five stars is not
 
-- Not price alone. parkrun (free) outscores Hermès (ultra) in this study, 93 to 90 — but the instrument has no price/value term and the sample is small, so the honest claim is narrower: price is neither necessary nor sufficient here.
+- Not price alone. parkrun (free, 93) and Hermès (ultra, 90) sit in the same top tier in this study — within score-reading error (§11) — but the instrument has no price/value term and the sample is small, so the honest claim is narrower: price is neither necessary nor sufficient here.
 
 - Not friendliness. Smiles without systems decay; see USAA in §10.
 

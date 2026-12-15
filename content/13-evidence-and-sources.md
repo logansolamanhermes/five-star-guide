@@ -58,6 +58,8 @@ Framework honesty audit (v2.0, 15 Dec 2026)
 
 - Ceiling effect: "one feeling" scores 5 in 21 of 26 cases; it differentiates poorly. Kept for design use, flagged for measurement.
 
-- Overlaps: one feeling/identity, recognition/identity, threshold/coherence partly measure the same thing. Eight principles, roughly five independent constructs.
+- Overlaps: one feeling/identity, recognition/identity, threshold/coherence partly measure the same thing. Eight principles, roughly five independent constructs (analyst judgement; untested).
 
 - What changed in v2.0: gates capping totals, scoring anchors, archetype assignment rule, instrument-bias admission (§09), shadow-side caps and common mistakes (§10), worked example and sorted ranking (§11), Day 0 baseline + kill rule (§12), accessibility/SEO/performance pass. Case scores unchanged.
+
+- What changed in v2.1 (15 Dec 2026, independent audit): score-to-stars thresholds and per-case gate status (§11), tied ranks, tiers (±3 minimum) replacing ±2 bands, one-evidence-one-principle rule, primary archetypes for slash cases, softened festival/fire claims, leading+lagging playbook metrics, scorecard/search accessibility fixes. Case scores unchanged; known score-to-text tensions flagged in §11.

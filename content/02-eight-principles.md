@@ -26,11 +26,11 @@ How the evidence revised the principles
 
 - The peak need not be spectacle. Mayo Clinic's peak is clarity. Chewy's is an ending. AMAN distributes micro-anticipations instead of one engineered climax — and scores 3/5 on peak, its weakest principle. That is a trade-off, not a flaw.
 
-- Identity can be permission, not status. parkrun's tail walker (mandatory in UK events) means nobody finishes last. Belonging without hierarchy scores a perfect 5.
+- Identity can be permission, not status. parkrun's tail walker (mandatory in UK events) means no participant finishes last alone. Belonging with low hierarchy scores a perfect 5.
 
 - The threshold can be a state, not a door. teamLab Borderless has no map and no fixed route; being lost is the threshold, sustained for the whole visit (typically 1.5–2 hours).
 
-- Recognition scales two ways. Personally (AMAN staff continuity and preference memory, Trader Joe's crew conversation) or tribally (membership recognition at festival scale — Tomorrowland reports ~400,000 across two weekends). Pick the one your economics allow.
+- Recognition scales two ways. Personally (AMAN staff continuity and preference memory, Trader Joe's crew conversation) or tribally (tribal recognition at festival scale — Tomorrowland reports attendance of ~400,000 across two weekends; membership is not evidenced). Pick the one your economics allow.
 
 The operating rule underneath all eight
 
@@ -50,7 +50,7 @@ Score | Meaning | Evidence bar
 
 5 | Signature | A named ritual/system customers retell; removing it would change the brand
 
-Weights are judgement, not science: recomputing all 26 cases with equal weights moves every case by at most 1.5 points. Read scores as bands (±2), not integers, and never let a one-point gap drive a decision.
+Weights are judgement, not science: recomputing all 26 cases with equal weights moves every case by at most 1.5 points. Read scores as tiers, not ranks: one notch of rater disagreement on a 15-weight principle moves a total by 3 points, and no inter-rater test has been run, so treat ±3 as a minimum error band and ±5 as plausible. Never let a one-point gap drive a decision. One piece of evidence may score on only one principle — no double-counting the same gesture as both peak and afterlife.
 
 Archetype assignment rule
 
@@ -58,4 +58,4 @@ Name one primary archetype (it governs the design question) and at most one seco
 
 Reading the archetype chapters
 
-§03–08 each follow the same template: the feeling, how the threshold/peak/ending work, the operations underneath, the shadow side, and steal this — transferable moves at low, mid and high budget. Scores quoted are weighted totals from §13.
+§03–08 each follow the same template: the feeling, how the threshold/peak/ending work, the operations underneath, the shadow side, and steal this — transferable moves at low, mid and high budget. Scores quoted are weighted totals from §11.

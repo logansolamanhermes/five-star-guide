@@ -8,7 +8,7 @@ Patient at the centre, multispecialty teams, deliberately unhurried interactions
 
 Chewy — care when there is nothing left to sell (86/100)
 
-When a pet dies and a subscription is cancelled, customer accounts consistently describe refunds, suggestions to donate the food, flowers and handwritten cards. Peak & ending and afterlife both score 5. The lesson generalises brutally well: how you treat people at the end of the relationship is the brand. Caveat: the gestures are well attested by customers but not published as a guaranteed entitlement — and the dossier makes no causal claim linking them to Chewy's financial metrics.
+When a pet dies and a subscription is cancelled, customer accounts consistently describe refunds, suggestions to donate the food, flowers and handwritten cards. Peak & ending and afterlife both score 5 — flagged in §11 as a possible double-count of the same gestures, for the next re-score. The lesson generalises brutally well: how you treat people at the end of the relationship is the brand. Caveat: the gestures are well attested by customers but not published as a guaranteed entitlement — and the dossier makes no causal claim linking them to Chewy's financial metrics.
 
 Everyday care — and its sibling, reliability
 
@@ -22,9 +22,9 @@ Haidilao | 84 | The queue — the worst moment — is compensated at many outlet
 
 Chick-fil-A | 80 | "My pleasure" as trained system; longest drive-thru waits in cited 2019/2025 studies (though among the fastest once adjusted for cars in line) yet top drive-thru satisfaction — speed is not the feeling. | Its 11-year ACSI run ended June 2026 (Jersey Mike's 84, Chick-fil-A 83). Internal training language rests on an unofficially hosted document.
 
-GOV.UK | 75 | Start with user needs, not department boundaries; one clear service, designed for accessibility. Five stars as relief. | No recent representative whole-of-site satisfaction metric found; digital and assisted-access exclusion remain live shadow sides.
+GOV.UK | 75 | Start with user needs, not department boundaries; one clear service, designed for accessibility. Relief as the design goal (75/100 is three-plus by total — see §11 thresholds; "five-star" here names the archetype ambition, not the score). | No recent representative whole-of-site satisfaction metric found; digital and assisted-access exclusion remain live shadow sides.
 
-7-Eleven Japan | 71 | Fresh-food-led convenience as neighbourhood infrastructure (delivery frequency not primary-verified in this study) at low prices, daily frequency. | Friction transferred to franchisees and night staff; customer voice skews to foreign visitors.
+7-Eleven Japan | 71 | Fresh-food-led convenience as neighbourhood infrastructure (delivery frequency not primary-verified in this study) with daily frequency. | Friction transferred to franchisees and night staff; customer voice skews to foreign visitors.
 
 USAA | 67 | Historically elite member care for military families — now a decay case (§10). | Regulator-penalty claims unverified against primary sources in this pass; verify before publishing.
 

@@ -14,7 +14,7 @@ Wonderfruit's carbon-neutral-since-2018 claim is organiser-reported; independent
 
 parkrun — identity by permission (93/100)
 
-Free, weekly, volunteer-led 5km: "free, weekly, for everyone, forever." A tail walker (mandatory in UK events) means nobody finishes last. Identity, threshold, friction and recognition all score 5 — with no product, no price and deliberately low-production sensory design (3/5). parkrun is the study's most important case for operators: belonging can be built from ritual, permission and recognition alone. Its shadow is real too — governance disputes show that even permission-based tribes must handle fairness and records carefully.
+Free, weekly, volunteer-led 5km: "free, weekly, for everyone, forever." A tail walker (mandatory in UK events) means no participant finishes last alone. Identity, threshold, friction and recognition all score 5 — with no product, no price and deliberately low-production sensory design (3/5). In this analyst's judgement parkrun is the study's most important case for operators: belonging can be built from ritual, permission and recognition alone. Its shadow is real too — governance disputes show that even permission-based tribes must handle fairness and records carefully.
 
 The tribe spectrum
 

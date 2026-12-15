@@ -9,7 +9,7 @@ Gates — untick any gate you fail; a failed gate caps the total at 64
 – / 100 
 
 Reset scorecard
-Benchmarks: Tomorrowland 95 · parkrun 93 · Hermès 90 · positive-case average 82.4 · Disney complexity 69 · Fyre 6. Read scores as bands (±2): equal weights move every case by at most 1.5 points. Your scores save in this browser.
+Benchmarks (curated exemplars, scored for their intended tribe — compare your tribe score to these; use a failing-customer score to find fixes): Tomorrowland 95 · parkrun 93 · Hermès 90 · curated-exemplar average 82.4 (not a population norm) · Disney complexity 69 · Fyre 6. Read scores as tiers (±3 minimum): equal weights move every case by at most 1.5 points, and one rater notch on a heavy principle moves a total by 3. Your scores save in this browser.
 
 Scorecard without JavaScript: rate each principle 0–5 (anchors in §02), multiply by its weight ÷ 5 — One feeling 15, Threshold 10, Identity 15, Designed friction 15, Sensory coherence 10, Recognition 10, Peak & ending 15, Afterlife 10 — and add. Then check the gates: safety, reliability, honesty, access, being seen. Fail any gate and cap the total at 64.
 
@@ -29,13 +29,13 @@ Worked example — parkrun, scored in the open (93)
 
 Principle | /5 | Points | Evidence
 
-One feeling | 5 | 15 | Belonging without hierarchy
+One feeling | 5 | 15 | Belonging with low hierarchy
 
 Threshold | 5 | 10 | Same time, same place, every Saturday; brief, welcome, start
 
 Identity | 5 | 15 | parkrunner; milestone shirts; roles for volunteers
 
-Designed friction | 5 | 15 | Free; tail walker means nobody finishes last (mandatory in UK events)
+Designed friction | 5 | 15 | Free; tail walker means no participant finishes last alone (mandatory in UK events)
 
 Sensory coherence | 3 | 6 | Deliberately low-production; coherence of ritual, not design
 
@@ -51,58 +51,62 @@ Now the same honesty applied to a hypothetical neighbourhood café (illustrative
 
 All 26 cases, ranked
 
-All 26 cases ranked by weighted score (bands of ±2; see §13 for method)# | Case | Primary archetype | /100
+Score-to-stars thresholds (provisional, judgement-based, matching the scorecard verdicts): 90+ with no gate failed = five-star territory; 80–89 four-plus; 65–79 three-plus; 45–64 reliable but forgettable; below 45 fix operations first. A failed gate caps any total at 64, so capped scores can never be five-star. On these thresholds most of the 26 cases are not five-star by total — they are teaching cases. Gate status below is the guide's judgement from dossier evidence: "under scrutiny" means a shadow side maps to a gate and the raw score is not a clean verdict.
 
-1 | Tomorrowland | Euphoria | 95
+All 26 cases ranked by weighted score (tiers, ±3 minimum; tied ranks shown; see §13 for method)# | Case | Primary archetype | /100 | Gate status
 
-2 | parkrun | Participation | 93
+1 | Tomorrowland | Euphoria | 95 | No gate failure evidenced
 
-3 | Hermès | Desire | 90
+2 | parkrun | Participation | 93 | No gate failure evidenced
 
-4 | Wonderfruit | Participation | 89
+3 | Hermès | Desire | 90 | Under scrutiny — fairness/honesty (allocation opacity)
 
-5 | Patagonia | Care | 89
+=4 | Wonderfruit | Participation | 89 | Under scrutiny — honesty (carbon claim unverifiable)
 
-6 | CrossFit | Participation | 88
+=4 | Patagonia | Care | 89 | No gate failure evidenced
 
-7 | LEGO House | Mastery & Play | 87
+6 | CrossFit | Participation | 88 | Under scrutiny — safety (2024 Games death)
 
-8 | Aesop | Serenity | 87
+=7 | LEGO House | Mastery & Play | 87 | No gate failure evidenced
 
-9 | Savannah Bananas | Euphoria / Participation | 87
+=7 | Aesop | Serenity | 87 | No gate failure evidenced
 
-10 | AMAN | Serenity | 86
+=7 | Savannah Bananas | Euphoria (Participation secondary) | 87 | No gate failure evidenced
 
-11 | Chewy | Care | 86
+=10 | AMAN | Serenity | 86 | No gate failure evidenced
 
-12 | Haidilao | Care | 84
+=10 | Chewy | Care | 86 | No gate failure evidenced
 
-13 | Trader Joe's | Participation (discovery flavour) | 82
+12 | Haidilao | Care | 84 | No gate failure evidenced
 
-14 | Duolingo | Mastery & Play | 82
+=13 | Trader Joe's | Participation (discovery flavour) | 82 | No gate failure evidenced
 
-15 | Dreamforce | Participation | 82
+=13 | Duolingo | Mastery & Play | 82 | Under scrutiny — honesty (extractive mechanics)
 
-16 | Mayo Clinic | Care | 80
+=13 | Dreamforce | Participation | 82 | No gate failure evidenced
 
-17 | Chick-fil-A | Care | 80
+=16 | Mayo Clinic | Care | 80 | Under scrutiny — access/cost
 
-18 | Changi Airport | Serenity | 79
+=16 | Chick-fil-A | Care | 80 | No gate failure evidenced
 
-19 | Apple Store | Mastery & Play | 77
+18 | Changi Airport | Serenity (Reliability secondary) | 79 | No gate failure evidenced
 
-20 | GOV.UK | Care / Reliability | 75
+19 | Apple Store | Mastery & Play | 77 | No gate failure evidenced
 
-21 | teamLab Borderless | Euphoria / Participation | 73
+20 | GOV.UK | Care (Reliability secondary) | 75 | Under scrutiny — access (digital exclusion)
 
-22 | 7-Eleven Japan | Care / Reliability | 71
+21 | teamLab Borderless | Euphoria (Participation secondary) | 73 | No gate failure evidenced
 
-23 | Disney parks complexity | Negative | 69
+22 | 7-Eleven Japan | Care (Reliability secondary) | 71 | No gate failure evidenced
 
-24 | Don Don Donki | Euphoria (discovery flavour) | 68
+23 | Disney parks complexity | Negative (selection label, not a score) | 69 | No gate failure evidenced
 
-25 | USAA (decay, current) | Care | 67
+24 | Don Don Donki | Euphoria (discovery flavour) | 68 | No gate failure evidenced
 
-26 | Fyre Festival | Negative | 6
+25 | USAA (decay, current) | Care | 67 | Under scrutiny — reliability (decay reporting)
 
-Read the table correctly: it ranks experience design against this framework, not business quality, profitability or virtue. Donki at 68 is a successful business with a deliberately narrow tribe. GOV.UK at 75 serves everyone, including people who never chose it — arguably the hardest job on the list.
+26 | Fyre Festival | Negative (selection label, not a score) | 6 | Fail — safety, reliability, honesty, access, being seen
+
+Read the table correctly: it ranks experience design against this framework, not business quality, profitability or virtue. Donki at 68 is a successful business with a deliberately narrow tribe. GOV.UK at 75 serves everyone, including people who never chose it — in this analyst's judgement, arguably the hardest job on the list.
+
+Known score-to-text tensions, flagged for the next re-score (scores unchanged in v2.1): Chewy's peak and afterlife 5s may double-count the same pet-death gestures; parkrun's threshold 5 rests on weekly ritual more than a first-90-seconds crossing; teamLab's threshold 3 sits awkwardly with "being lost is the threshold" (§02). The one-evidence-one-principle rule (§02) now governs future scoring.
