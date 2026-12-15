@@ -18,15 +18,15 @@ Recognition / Peak & ending / Afterlife (each scored 0-5 in its dossier).
 | 08 | Chewy | Care | 5/3/4/4/3/5/5/5 | 86 |
 | 09 | Changi Airport | Serenity | 4/5/3/4/5/3/4/4 | 79 |
 | 10 | parkrun | Participation | 5/5/5/5/3/5/4/5 | 93 |
-| 11 | Don Don Donki | Euphoria/Discovery | 5/4/2/4/4/2/3/3 | 68 |
+| 11 | Don Don Donki | Euphoria (discovery flavour) | 5/4/2/4/4/2/3/3 | 68 |
 | 12 | Aesop | Serenity | 5/5/4/4/5/4/4/4 | 87 |
-| 13 | Trader Joe's | Participation/Discovery | 5/4/4/4/4/5/3/4 | 82 |
+| 13 | Trader Joe's | Participation (discovery flavour) | 5/4/4/4/4/5/3/4 | 82 |
 | 14 | Patagonia | Care | 5/3/5/4/4/4/5/5 | 89 |
 | 15 | Chick-fil-A | Care | 5/4/3/5/4/4/3/4 | 80 |
 | 16 | Apple Store | Mastery-Play | 4/4/4/3/5/3/4/4 | 77 |
 | 17 | Duolingo | Mastery-Play | 5/5/4/3/4/3/4/5 | 82 |
 | 18 | Savannah Bananas | Euphoria/Participation | 5/5/4/5/4/4/3/5 | 87 |
-| 19 | teamLab Borderless | Participation | 5/3/3/4/5/3/3/3 | 73 |
+| 19 | teamLab Borderless | Euphoria/Participation | 5/3/3/4/5/3/3/3 | 73 |
 | 20 | GOV.UK | Care | 5/4/2/5/4/3/3/4 | 75 |
 | 21 | Salesforce Dreamforce | Participation | 5/4/5/3/4/4/3/5 | 82 |
 | 22 | 7-Eleven Japan | Care | 5/4/2/4/4/3/2/5 | 71 |
