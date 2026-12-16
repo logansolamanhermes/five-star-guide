@@ -1,0 +1,27 @@
+case,archetype_primary,archetype_secondary_or_note,one_feeling,threshold,identity,designed_friction,sensory_coherence,recognition,peak_ending,afterlife,weighted_total_100,equal_weight_total_100,gate_status,case_type,price_tier
+AMAN,Serenity,,5,5,4,4,5,5,3,4,86,87.5,No gate failure evidenced,hero,ultra
+Hermes,Desire,,5,4,5,3,5,4,5,5,90,90.0,Under scrutiny — fairness/honesty (allocation opacity),hero,ultra
+Wonderfruit,Participation,,5,5,4,4,5,4,4,5,89,90.0,Under scrutiny — honesty (carbon claim unverifiable),hero,premium
+Tomorrowland,Euphoria,,5,5,5,4,5,4,5,5,95,95.0,No gate failure evidenced,hero,premium to ultra
+Mayo Clinic,Care,,5,4,3,4,4,5,4,3,80,80.0,Under scrutiny — access/cost,co-lead,premium
+LEGO House,Mastery-Play,,5,4,5,3,5,5,4,4,87,87.5,No gate failure evidenced,co-lead,premium
+Haidilao,Care,,5,5,4,3,4,5,4,4,84,85.0,No gate failure evidenced,mini,mid
+Chewy,Care,,5,3,4,4,3,5,5,5,86,85.0,No gate failure evidenced,mini,mid
+Changi Airport,Serenity,Reliability secondary (scorecard only; not in INDEX),4,5,3,4,5,3,4,4,79,80.0,No gate failure evidenced,mini,mid
+parkrun,Participation,,5,5,5,5,3,5,4,5,93,92.5,No gate failure evidenced,mini,free
+Don Don Donki,Euphoria,discovery flavour,5,4,2,4,4,2,3,3,68,67.5,No gate failure evidenced,mini,low
+Aesop,Serenity,,5,5,4,4,5,4,4,4,87,87.5,No gate failure evidenced,mini,premium
+Trader Joe's,Participation,discovery flavour,5,4,4,4,4,5,3,4,82,82.5,No gate failure evidenced,mini,low-mid
+Patagonia,Care,,5,3,5,4,4,4,5,5,89,87.5,No gate failure evidenced,mini,premium
+Chick-fil-A,Care,,5,4,3,5,4,4,3,4,80,80.0,No gate failure evidenced,mini,low / mid
+Apple Store,Mastery-Play,,4,4,4,3,5,3,4,4,77,77.5,No gate failure evidenced,mini,premium
+Duolingo,Mastery-Play,,5,5,4,3,4,3,4,5,82,82.5,Under scrutiny — honesty (extractive mechanics),mini,free / low
+Savannah Bananas,Euphoria,Participation secondary,5,5,4,5,4,4,3,5,87,87.5,No gate failure evidenced,mini,low / mid
+teamLab Borderless,Euphoria,Participation secondary,5,3,3,4,5,3,3,3,73,72.5,No gate failure evidenced,mini,mid
+GOV.UK,Care,Reliability secondary,5,4,2,5,4,3,3,4,75,75.0,Under scrutiny — access (digital exclusion),mini,free
+Salesforce Dreamforce,Participation,,5,4,5,3,4,4,3,5,82,82.5,No gate failure evidenced,mini,premium
+7-Eleven Japan,Care,Reliability secondary,5,4,2,4,4,3,2,5,71,72.5,No gate failure evidenced,mini,low
+CrossFit,Participation,,5,4,5,4,4,5,4,4,88,87.5,Under scrutiny — safety (2024 Games death),mini,premium
+USAA,Care,decay; one feeling 5 historically and 3 currently (current used),3,4,5,2,3,3,3,4,67,67.5,Under scrutiny — reliability (decay reporting),decay,mid
+Fyre Festival,Negative,,1,0,1,0,0,0,0,0,6,5.0,"Fail — safety, reliability, honesty, access, being seen",negative,premium to ultra
+Disney parks complexity,Negative,,4,3,3,2,4,4,4,4,69,70.0,No gate failure evidenced,negative,premium
